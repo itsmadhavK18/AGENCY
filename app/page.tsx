@@ -1,65 +1,68 @@
-import Image from "next/image";
+import Link from "next/link";
+import MainScene from "@/components/3d/MainScene";
+import HowWeWork from "@/components/ui/HowWeWork";
+import Testimonials from "@/components/ui/Testimonials";
+import Contact from "@/components/ui/Contact";
+import About from "@/components/ui/About";
+import Footer from "@/components/ui/Footer";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="relative w-full min-h-screen text-foreground">
+      {/* 3D Background */}
+      <MainScene />
+
+      {/* Scrollable Content */}
+      <div className="relative z-10 w-full">
+
+        {/* Hero Section */}
+        <section className="h-screen flex flex-col items-start justify-center px-6 md:px-20 max-w-7xl mx-auto pointer-events-none">
+          <div className="pointer-events-auto mt-20">
+            <h1 className="text-6xl md:text-8xl font-bold leading-tight tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500">
+              We craft <br />
+              3D-first experiences <br />
+              that convert.
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-400 max-w-2xl mb-10">
+              Elevate your brand with immersive web environments and high-performance engineering.
+            </p>
+            <div className="flex gap-4">
+              <button className="px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors">
+                Hire Us
+              </button>
+              <button className="px-8 py-4 border border-white/20 hover:border-white/50 bg-black/50 backdrop-blur-md rounded-lg transition-colors">
+                View Services
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Spacer for scroll effect */}
+        <section className="h-[40vh]" />
+
+        {/* Services Section */}
+        <section id="services" className="min-h-screen bg-black/40 backdrop-blur-md border-t border-white/5 px-6 md:px-20 py-20 rounded-t-[50px]">
+          <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center">Our Services</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+            {['Video Editing', 'Content Writing', 'Development', 'Marketing'].map((service, i) => (
+              <Link href={`/services/${service.toLowerCase().replace(' ', '-')}`} key={i}>
+                <div className="group p-10 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all cursor-pointer h-full">
+                  <h3 className="text-2xl font-bold mb-4">{service}</h3>
+                  <p className="text-gray-400 mb-6">Premium {service.toLowerCase()} solutions tailored for your growth.</p>
+                  <span className="text-sm font-mono text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">Explore &rarr;</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <HowWeWork />
+        <Testimonials />
+        <About />
+        <Contact />
+        <Footer />
+
+      </div>
+    </main>
   );
 }
